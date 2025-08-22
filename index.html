@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinic Management System - Welcome</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="Resources/css/style.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  </head>
+  <body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 overflow-hidden">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+      <!-- Floating Medical Icons -->
+      <div class="absolute top-20 left-10 text-blue-200 text-6xl animate-bounce" style="animation-delay: 0s;">
+        <i class="fas fa-heartbeat"></i>
+      </div>
+      <div class="absolute top-40 right-20 text-indigo-200 text-5xl animate-bounce" style="animation-delay: 1s;">
+        <i class="fas fa-stethoscope"></i>
+      </div>
+      <div class="absolute bottom-32 left-20 text-purple-200 text-4xl animate-bounce" style="animation-delay: 2s;">
+        <i class="fas fa-user-md"></i>
+      </div>
+      <div class="absolute bottom-20 right-32 text-blue-200 text-5xl animate-bounce" style="animation-delay: 3s;">
+        <i class="fas fa-hospital"></i>
+      </div>
+      
+      <!-- Geometric Shapes -->
+      <div class="absolute top-1/4 left-1/4 w-32 h-32 border-2 border-blue-200 rounded-full opacity-20 animate-pulse"></div>
+      <div class="absolute top-3/4 right-1/4 w-24 h-24 bg-gradient-to-r from-indigo-200 to-purple-200 rounded-lg opacity-20 animate-pulse" style="animation-delay: 1s;"></div>
+      <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 border-2 border-purple-200 rounded-full opacity-10 animate-ping"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="min-h-screen flex flex-col items-center justify-center relative z-10 px-4">
+      <!-- Logo and Title Section -->
+      <div class="text-center mb-12 transform hover:scale-105 transition-transform duration-500">
+        <div class="inline-block p-6 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full shadow-2xl mb-6">
+          <i class="fas fa-hospital text-white text-6xl"></i>
+        </div>
+        <h1 class="text-6xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent mb-4">
+          Clinic Management System
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          Streamlining healthcare operations with advanced digital solutions for doctors, receptionists, and medical staff
+        </p>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full mb-12">
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-white/20 transform hover:scale-105 transition-all duration-300 hover:shadow-2xl">
+          <div class="text-center">
+            <div class="inline-block p-4 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full mb-4">
+              <i class="fas fa-user-md text-white text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-3">Doctor Portal</h3>
+            <p class="text-gray-600">Access patient records, manage appointments, and streamline medical workflows</p>
+          </div>
+        </div>
+        
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-white/20 transform hover:scale-105 transition-all duration-300 hover:shadow-2xl">
+          <div class="text-center">
+            <div class="inline-block p-4 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-full mb-4">
+              <i class="fas fa-user-tie text-white text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-3">Receptionist Portal</h3>
+            <p class="text-gray-600">Efficiently manage patient check-ins, scheduling, and administrative tasks</p>
+          </div>
+        </div>
+        
+        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-white/20 transform hover:scale-105 transition-all duration-300 hover:shadow-2xl">
+          <div class="text-center">
+            <div class="inline-block p-4 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full mb-4">
+              <i class="fas fa-shield-alt text-white text-2xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-3">Secure Access</h3>
+            <p class="text-gray-600">Role-based authentication with encrypted data protection and HIPAA compliance</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Advanced Loader -->
+      <div id="loader" class="text-center">
+        <div class="relative inline-block">
+          <!-- Main Loader -->
+          <div class="w-24 h-24 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
+          
+          <!-- Inner Loader -->
+          <div class="absolute top-2 left-2 w-20 h-20 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin" style="animation-direction: reverse; animation-duration: 1.5s;"></div>
+          
+          <!-- Center Icon -->
+          <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <i class="fas fa-heartbeat text-blue-600 text-xl animate-pulse"></i>
+          </div>
+        </div>
+        
+        <div class="mt-6">
+          <p class="text-lg text-gray-600 mb-2">Initializing System</p>
+          <div class="w-64 bg-gray-200 rounded-full h-2 mx-auto">
+            <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-purple-600 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Get Started Button -->
+      <div id="get-started" class="mt-8 opacity-0 transform translate-y-10 transition-all duration-1000">
+        <button onclick="window.location.href='auth.html'" class="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-blue-600 to-purple-600 rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 overflow-hidden">
+          <span class="relative z-10 flex items-center">
+            Get Started
+            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
+          </span>
+          <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Progress bar animation
+      let progress = 0;
+      const progressBar = document.getElementById('progress-bar');
+      const getStarted = document.getElementById('get-started');
+      
+      const progressInterval = setInterval(() => {
+        progress += Math.random() * 15;
+        if (progress > 100) progress = 100;
+        
+        progressBar.style.width = progress + '%';
+        
+        if (progress >= 100) {
+          clearInterval(progressInterval);
+          setTimeout(() => {
+            // Hide loader
+            document.getElementById('loader').style.opacity = '0';
+            document.getElementById('loader').style.transform = 'translateY(-50px)';
+            
+            // Show get started button
+            setTimeout(() => {
+              getStarted.style.opacity = '1';
+              getStarted.style.transform = 'translateY(0)';
+            }, 500);
+          }, 1000);
+        }
+      }, 200);
+      
+      // Auto-redirect after 15 seconds
+      setTimeout(() => {
+        if (window.location.pathname.includes('index.html')) {
+          window.location.href = 'auth.html';
+        }
+      }, 30000);
+    </script>
+  </body>
+</html>
