@@ -62,6 +62,93 @@ import {
     }, 50);
   }
 
+  // Show alert notification function
+  function showAlert(message, type = 'info', duration = 5000) {
+    // Remove existing alerts
+    const existingAlerts = document.querySelectorAll('.alert-notification');
+    existingAlerts.forEach(alert => alert.remove());
+
+    // Create alert element
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert-notification fixed top-4 right-4 px-6 py-4 rounded-lg shadow-2xl transform translate-x-full transition-all duration-300 z-50 max-w-sm`;
+    
+    // Set alert styles based on type
+    switch(type) {
+      case 'success':
+        alertDiv.className += ' bg-green-500 text-white border-l-4 border-green-600';
+        break;
+      case 'error':
+        alertDiv.className += ' bg-red-500 text-white border-l-4 border-red-600';
+        break;
+      case 'warning':
+        alertDiv.className += ' bg-yellow-500 text-white border-l-4 border-yellow-600';
+        break;
+      case 'info':
+      default:
+        alertDiv.className += ' bg-blue-500 text-white border-l-4 border-blue-600';
+        break;
+    }
+
+    // Add icon based on type
+    let icon = '';
+    switch(type) {
+      case 'success':
+        icon = '<i class="fas fa-check-circle mr-3 text-lg"></i>';
+        break;
+      case 'error':
+        icon = '<i class="fas fa-exclamation-circle mr-3 text-lg"></i>';
+        break;
+      case 'warning':
+        icon = '<i class="fas fa-exclamation-triangle mr-3 text-lg"></i>';
+        break;
+      case 'info':
+      default:
+        icon = '<i class="fas fa-info-circle mr-3 text-lg"></i>';
+        break;
+    }
+
+    alertDiv.innerHTML = `
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          ${icon}
+          <span class="font-medium">${message}</span>
+        </div>
+        <button class="ml-4 text-white hover:text-gray-200 transition-colors duration-200" onclick="this.parentElement.parentElement.remove()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    `;
+
+    // Add to body
+    document.body.appendChild(alertDiv);
+
+    // Show alert with animation
+    setTimeout(() => {
+      alertDiv.style.transform = 'translateX(0)';
+    }, 100);
+
+    // Auto-hide after duration
+    setTimeout(() => {
+      alertDiv.style.transform = 'translateX(full)';
+      setTimeout(() => {
+        if (alertDiv.parentElement) {
+          alertDiv.remove();
+        }
+      }, 300);
+    }, duration);
+
+    // Add click to dismiss
+    alertDiv.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      alertDiv.style.transform = 'translateX(full)';
+      setTimeout(() => {
+        if (alertDiv.parentElement) {
+          alertDiv.remove();
+        }
+      }, 300);
+    });
+  }
+
   // Show error message function
   function showError(elementId, message) {
     const errorElement = document.getElementById(elementId);
@@ -69,34 +156,30 @@ import {
     errorElement.classList.remove('hidden');
     errorElement.style.transform = 'translateX(0)';
     
+    // Also show alert notification
+    showAlert(message, 'error');
+    
     setTimeout(() => {
       errorElement.style.transform = 'translateX(full)';
       setTimeout(() => {
         errorElement.classList.add('hidden');
       }, 300);
-    }, 3000);
+    }, 5000);
   }
 
   // Show success message function
   function showSuccess(message) {
-    // Create success notification
-    const successDiv = document.createElement('div');
-    successDiv.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50';
-    successDiv.textContent = message;
-    document.body.appendChild(successDiv);
-    
-    // Show notification
-    setTimeout(() => {
-      successDiv.style.transform = 'translateX(0)';
-    }, 100);
-    
-    // Hide notification
-    setTimeout(() => {
-      successDiv.style.transform = 'translateX(full)';
-      setTimeout(() => {
-        document.body.removeChild(successDiv);
-      }, 300);
-    }, 3000);
+    showAlert(message, 'success');
+  }
+
+  // Show warning message function
+  function showWarning(message) {
+    showAlert(message, 'warning');
+  }
+
+  // Show info message function
+  function showInfo(message) {
+    showAlert(message, 'info');
   }
 
   // Loading state management
@@ -159,6 +242,7 @@ import {
   
     try {
       setLoading(loginButton, true);
+      showInfo('Signing you in...');
       
       const userCredential = await signInWithEmailAndPassword(
         auth,
@@ -237,6 +321,7 @@ import {
   
     try {
       setLoading(registerButton, true);
+      showInfo('Creating your account...');
       
       // Register with Firebase Authentication
       const userCredential = await createUserWithEmailAndPassword(
@@ -303,6 +388,7 @@ import {
   
     try {
       setLoading(resetPasswordButton, true);
+      showInfo('Sending password reset link...');
       
       await sendPasswordResetEmail(auth, email);
       
@@ -337,6 +423,7 @@ import {
   resendVerificationBtn.addEventListener('click', async () => {
     try {
       setLoading(resendVerificationBtn, true);
+      showInfo('Sending verification email...');
       
       const user = auth.currentUser;
       if (user) {
@@ -416,5 +503,10 @@ import {
     // Add entrance animations
     loginSection.style.opacity = '1';
     loginSection.style.transform = 'translateY(0)';
+    
+    // Show welcome message
+    setTimeout(() => {
+      showInfo('Welcome to Clinic Management System! Please sign in to continue.');
+    }, 1000);
   });
   
