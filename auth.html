@@ -3,83 +3,396 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="Resources/css/style.css" />
-    <title>Clinic Management System - Login/Register</title>
+    <title>Clinic Management System - Authentication</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+    <link href="Resources/css/style.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   </head>
-  <body>
-    <div id="heading_container">
-      <div id="heading_conntainer">
-        <h1 id="auth_heading">Clinic Management System</h1>
+  <body class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 overflow-hidden">
+    <!-- Animated Background -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+      <!-- Floating Elements -->
+      <div class="absolute top-20 left-10 text-blue-200 text-4xl animate-bounce" style="animation-delay: 0s;">
+        <i class="fas fa-heartbeat"></i>
       </div>
-      <div class="container" id="container">
-        <div class="form-container sign-up">
-          <section id="registrationSection">
-            <h1>Create Account</h1>
-            <input
-              type="email"
-              id="registerEmail"
-              placeholder="Email"
-              required
-            />
-            <input
-              type="password"
-              id="registerPassword"
-              placeholder="Password"
-              required
-            />
-            <select id="registerRole" required>
-              <option value="" hidden>Select Role</option>
-              <option value="receptionist">Receptionist</option>
-              <option value="doctor">Doctor</option>
-            </select>
-            <button id="registerButton">Register</button>
-          </section>
+      <div class="absolute top-40 right-20 text-indigo-200 text-3xl animate-bounce" style="animation-delay: 1s;">
+        <i class="fas fa-stethoscope"></i>
+      </div>
+      <div class="absolute bottom-32 left-20 text-purple-200 text-3xl animate-bounce" style="animation-delay: 2s;">
+        <i class="fas fa-user-md"></i>
+      </div>
+      <div class="absolute bottom-20 right-32 text-blue-200 text-4xl animate-bounce" style="animation-delay: 3s;">
+        <i class="fas fa-hospital"></i>
+      </div>
+      
+      <!-- Geometric Shapes -->
+      <div class="absolute top-1/4 left-1/4 w-24 h-24 border-2 border-blue-200 rounded-full opacity-20 animate-pulse"></div>
+      <div class="absolute top-3/4 right-1/4 w-20 h-20 bg-gradient-to-r from-indigo-200 to-purple-200 rounded-lg opacity-20 animate-pulse" style="animation-delay: 1s;"></div>
+      <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 border-2 border-purple-200 rounded-full opacity-10 animate-ping"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="min-h-screen flex items-center justify-center p-4 relative z-10">
+      <div class="w-full max-w-md">
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <div class="inline-block p-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full shadow-xl mb-4">
+            <i class="fas fa-hospital text-white text-4xl"></i>
+          </div>
+          <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">
+            Clinic Management System
+          </h1>
+          <p class="text-lg text-gray-600">Secure access to your healthcare portal</p>
         </div>
 
-        <div class="form-container sign-in">
-          <section id="loginSection">
-            <h1>Login</h1>
-            <input type="email" id="loginEmail" placeholder="Email" required />
-            <input
-              type="password"
-              id="loginPassword"
-              placeholder="Password"
-              required
-            />
-            <button id="loginButton">Login</button>
-          </section>
-        </div>
-
-        <div class="toggle-container">
-          <div class="toggle">
-            <div class="toggle-panel toggle-left">
-              <h1>Welcome!</h1>
-              <p id="registerError">
-                Already have an account? Enter your details to use all of site
-                features
-              </p>
-              <button class="hidden" id="switchToLoginButton">Login</button>
+        <!-- Authentication Container -->
+        <div class="bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/20 overflow-hidden">
+          <!-- Sign In Form -->
+          <div id="loginSection" class="p-8">
+            <div class="text-center mb-8">
+              <h2 class="text-3xl font-bold text-gray-800 mb-2">Welcome Back</h2>
+              <p class="text-gray-600">Sign in to access your account</p>
             </div>
-
-            <div class="toggle-panel toggle-right">
-              <h1>Hello!</h1>
-              <p id="loginError"></p>
-              <p>
-                Don't have an account? Register with your details to use all of
-                site features
+            
+            <form id="loginForm" class="space-y-6">
+              <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-700">Email Address</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-envelope text-gray-400"></i>
+                  </div>
+                  <input 
+                    type="email" 
+                    id="loginEmail" 
+                    placeholder="Enter your email"
+                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                    required 
+                  />
+                </div>
+              </div>
+              
+              <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-700">Password</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-lock text-gray-400"></i>
+                  </div>
+                  <input 
+                    type="password" 
+                    id="loginPassword" 
+                    placeholder="Enter your password"
+                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                    required 
+                  />
+                </div>
+              </div>
+              
+              <div class="flex items-center justify-between">
+                <label class="flex items-center">
+                  <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                  <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                </label>
+                <button type="button" id="forgotPasswordBtn" class="text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors duration-200">
+                  Forgot Password?
+                </button>
+              </div>
+              
+              <button 
+                type="submit" 
+                id="loginButton"
+                class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl"
+              >
+                <i class="fas fa-sign-in-alt mr-2"></i>
+                Sign In
+              </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+              <p class="text-gray-600">
+                Don't have an account? 
+                <button id="switchToRegisterButton" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">
+                  Sign up here
+                </button>
               </p>
-              <button class="hidden" id="switchToRegisterButton">
-                Register
+            </div>
+          </div>
+
+          <!-- Sign Up Form -->
+          <div id="registrationSection" class="p-8 hidden">
+            <div class="text-center mb-8">
+              <h2 class="text-3xl font-bold text-gray-800 mb-2">Create Account</h2>
+              <p class="text-gray-600">Join our healthcare management system</p>
+            </div>
+            
+            <form id="registerForm" class="space-y-6">
+              <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-700">Email Address</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-envelope text-gray-400"></i>
+                  </div>
+                  <input 
+                    type="email" 
+                    id="registerEmail" 
+                    placeholder="Enter your email"
+                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                    required 
+                  />
+                </div>
+              </div>
+              
+              <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-700">Password</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-lock text-gray-400"></i>
+                  </div>
+                  <input 
+                    type="password" 
+                    id="registerPassword" 
+                    placeholder="Create a password"
+                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                    required 
+                  />
+                </div>
+              </div>
+              
+              <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-700">Role</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-user-tag text-gray-400"></i>
+                  </div>
+                  <select 
+                    id="registerRole" 
+                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white appearance-none"
+                    required
+                  >
+                    <option value="">Select your role</option>
+                    <option value="receptionist">Receptionist</option>
+                    <option value="doctor">Doctor</option>
+                  </select>
+                  <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                    <i class="fas fa-chevron-down text-gray-400"></i>
+                  </div>
+                </div>
+              </div>
+              
+              <button 
+                type="submit" 
+                id="registerButton"
+                class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl"
+              >
+                <i class="fas fa-user-plus mr-2"></i>
+                Create Account
+              </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+              <p class="text-gray-600">
+                Already have an account? 
+                <button id="switchToLoginButton" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">
+                  Sign in here
+                </button>
+              </p>
+            </div>
+          </div>
+
+          <!-- Forgot Password Form -->
+          <div id="forgotPasswordSection" class="p-8 hidden">
+            <div class="text-center mb-8">
+              <h2 class="text-3xl font-bold text-gray-800 mb-2">Reset Password</h2>
+              <p class="text-gray-600">Enter your email to receive reset instructions</p>
+            </div>
+            
+            <form id="forgotPasswordForm" class="space-y-6">
+              <div class="space-y-2">
+                <label class="text-sm font-medium text-gray-700">Email Address</label>
+                <div class="relative">
+                  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-envelope text-gray-400"></i>
+                  </div>
+                  <input 
+                    type="email" 
+                    id="forgotPasswordEmail" 
+                    placeholder="Enter your email"
+                    class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-gray-50 focus:bg-white"
+                    required 
+                  />
+                </div>
+              </div>
+              
+              <button 
+                type="submit" 
+                id="resetPasswordButton"
+                class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl"
+              >
+                <i class="fas fa-paper-plane mr-2"></i>
+                Send Reset Link
+              </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+              <button id="backToLoginBtn" class="text-blue-600 hover:text-blue-700 font-semibold transition-colors duration-200">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Back to Sign In
               </button>
             </div>
           </div>
+
+          <!-- Email Verification Form -->
+          <div id="emailVerificationSection" class="p-8 hidden">
+            <div class="text-center mb-8">
+              <div class="inline-block p-4 bg-yellow-100 rounded-full mb-4">
+                <i class="fas fa-envelope-open text-yellow-600 text-3xl"></i>
+              </div>
+              <h2 class="text-3xl font-bold text-gray-800 mb-2">Verify Your Email</h2>
+              <p class="text-gray-600">We've sent a verification link to your email</p>
+            </div>
+            
+            <div class="text-center space-y-6">
+              <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
+                <i class="fas fa-info-circle text-blue-600 text-2xl mb-3"></i>
+                <p class="text-blue-800 text-sm">
+                  Please check your email and click the verification link to activate your account.
+                </p>
+              </div>
+              
+              <div class="space-y-4">
+                <button 
+                  id="resendVerificationBtn"
+                  class="w-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white py-3 px-6 rounded-xl font-semibold hover:from-yellow-600 hover:to-orange-600 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl"
+                >
+                  <i class="fas fa-redo mr-2"></i>
+                  Resend Verification Email
+                </button>
+                
+                <button 
+                  id="backToSignUpBtn"
+                  class="w-full bg-gray-500 text-white py-3 px-6 rounded-xl font-semibold hover:bg-gray-600 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl"
+                >
+                  <i class="fas fa-arrow-left mr-2"></i>
+                  Back to Sign Up
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-8">
+          <p class="text-gray-500 text-sm">
+            © 2024 Clinic Management System. All rights reserved.
+          </p>
         </div>
       </div>
     </div>
+
+    <!-- Error Messages -->
+    <div id="loginError" class="hidden fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50"></div>
+    <div id="registerError" class="hidden fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50"></div>
+    <div id="forgotPasswordError" class="hidden fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50"></div>
+
+    <!-- Success Messages -->
+    <div id="successMessage" class="hidden fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 z-50"></div>
+
+    <script type="module" src="Resources/javascript/auth.js"></script>
+    <script>
+      // Form switching functionality
+      function showForm(formId) {
+        // Hide all forms
+        document.getElementById('loginSection').classList.add('hidden');
+        document.getElementById('registrationSection').classList.add('hidden');
+        document.getElementById('forgotPasswordSection').classList.add('hidden');
+        document.getElementById('emailVerificationSection').classList.add('hidden');
+        
+        // Show the requested form
+        document.getElementById(formId).classList.remove('hidden');
+        
+        // Add entrance animation
+        const form = document.getElementById(formId);
+        form.style.opacity = '0';
+        form.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          form.style.opacity = '1';
+          form.style.transform = 'translateY(0)';
+        }, 50);
+      }
+
+      // Event listeners for form switching
+      document.getElementById('switchToRegisterButton').addEventListener('click', () => {
+        showForm('registrationSection');
+      });
+
+      document.getElementById('switchToLoginButton').addEventListener('click', () => {
+        showForm('loginSection');
+      });
+
+      document.getElementById('forgotPasswordBtn').addEventListener('click', () => {
+        showForm('forgotPasswordSection');
+      });
+
+      document.getElementById('backToLoginBtn').addEventListener('click', () => {
+        showForm('loginSection');
+      });
+
+      document.getElementById('backToSignUpBtn').addEventListener('click', () => {
+        showForm('registrationSection');
+      });
+
+      // Show success message function
+      function showSuccess(message) {
+        const successElement = document.getElementById('successMessage');
+        successElement.textContent = message;
+        successElement.classList.remove('hidden');
+        successElement.style.transform = 'translateX(0)';
+        
+        setTimeout(() => {
+          successElement.style.transform = 'translateX(full)';
+          setTimeout(() => {
+            successElement.classList.add('hidden');
+          }, 300);
+        }, 3000);
+      }
+
+      // Show error message function
+      function showError(elementId, message) {
+        const errorElement = document.getElementById(elementId);
+        errorElement.textContent = message;
+        errorElement.classList.remove('hidden');
+        errorElement.style.transform = 'translateX(0)';
+        
+        setTimeout(() => {
+          errorElement.style.transform = 'translateX(full)';
+          setTimeout(() => {
+            errorElement.classList.add('hidden');
+          }, 300);
+        }, 3000);
+      }
+
+      // GSAP animations on page load
+      gsap.from(".bg-white\\/90", {
+        duration: 1,
+        y: 50,
+        opacity: 0,
+        ease: "power2.out"
+      });
+
+      gsap.from("h1", {
+        duration: 1.5,
+        y: 100,
+        opacity: 0,
+        ease: "power3.out"
+      });
+
+      gsap.from("#loginSection", {
+        duration: 1,
+        y: 30,
+        opacity: 0,
+        delay: 0.5,
+        ease: "power2.out"
+      });
+    </script>
   </body>
-  <script type="module" src="Resources/javascript/auth.js"></script>
 </html>
