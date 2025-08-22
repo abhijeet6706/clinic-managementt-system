@@ -130,7 +130,7 @@ async function performLogout() {
 }
 
 // Handle logout button click (from other pages)
-if (logoutButton && !isLogoutPage) {
+if (logoutButton) {
   logoutButton.addEventListener('click', () => {
     // Redirect to logout confirmation page
     window.location.href = 'logout.html';
